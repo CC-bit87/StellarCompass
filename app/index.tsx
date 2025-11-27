@@ -53,7 +53,6 @@ export default function App() {
                 type: 'star'
             };
         } else if (object.type === 'satellite') {
-            // Use simplified name for ISS
             const simplifiedName = object.name.includes('ISS') ? 'ISS' : object.name;
             newObject = {
                 name: simplifiedName,
@@ -62,30 +61,25 @@ export default function App() {
         }
 
         if (newObject) {
-            // Check if object already exists
             const exists = customObjects.some(obj => obj.name === newObject.name);
             if (!exists) {
-                // Add to existing objects instead of replacing - preserves pinned objects!
                 setCustomObjects(prev => [...prev, newObject]);
             }
-            // Auto-select the object
             setTimeout(() => setSelectedPlanet(newObject.name), 100);
         }
     };
 
+
     const togglePin = (objectName: string) => {
         if (pinnedObjects.includes(objectName)) {
-            // Unpin
             setPinnedObjects(pinnedObjects.filter(name => name !== objectName));
         } else {
-            // Pin
             setPinnedObjects([...pinnedObjects, objectName]);
         }
     };
 
     const handleCloseCard = () => {
         if (selectedPlanet) {
-            // If the object is not pinned, remove it from customObjects
             if (!pinnedObjects.includes(selectedPlanet)) {
                 setCustomObjects(prev => prev.filter(obj => obj.name !== selectedPlanet));
             }

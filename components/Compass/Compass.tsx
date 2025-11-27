@@ -9,8 +9,8 @@ import Animated, {
 import { Colors } from '../../constants/Colors';
 
 const { width } = Dimensions.get('window');
-const VISIBLE_DEGREES = 120; // Increased from 90 to give more spacing
-const PIXELS_PER_DEGREE = (width / VISIBLE_DEGREES) * 3; // 3x spacing to reduce overlap!
+const VISIBLE_DEGREES = 120;
+const PIXELS_PER_DEGREE = (width / VISIBLE_DEGREES) * 3;
 
 interface CompassProps {
     heading: number;

@@ -63,10 +63,9 @@ export const useAstro = (location: Location.LocationObject | null, customObjects
                 const equ_2000 = Astronomy.Equator(target.body, date, observer, true, true);
                 const hor = Astronomy.Horizon(date, observer, equ_2000.ra, equ_2000.dec, 'normal');
 
-                // Convert Moon distance from AU to km
                 let distance = equ_2000.dist;
                 if (target.type === 'moon') {
-                    distance = equ_2000.dist * 149597870.7; // AU to km
+                    distance = equ_2000.dist * 149597870.7;
                 }
 
                 const bodyData = getBodyData(target.name);
@@ -83,37 +82,32 @@ export const useAstro = (location: Location.LocationObject | null, customObjects
                 };
             });
 
-            // Add North Star (Approximate)
             newBodies.push({
                 name: 'North Star',
-                azimuth: 0, // True North
+                azimuth: 0,
                 elevation: location.coords.latitude,
-                distance: 433.8 * 63241, // Light years to AU approx
+                distance: 433.8 * 63241,
                 type: 'star',
             });
 
-            // Add custom objects from search
             customObjects.forEach(obj => {
                 if (obj.type === 'star' && obj.ra !== undefined && obj.dec !== undefined) {
-                    // Convert RA/Dec to horizontal coordinates
                     const hor = Astronomy.Horizon(date, observer, obj.ra, obj.dec, 'normal');
 
                     newBodies.push({
                         name: obj.name,
                         azimuth: hor.azimuth,
                         elevation: hor.altitude,
-                        distance: 1.0, // Default distance
+                        distance: 1.0,
                         type: 'star',
                         highlighted: true,
                     });
                 } else if (obj.type === 'satellite' && (obj.name === 'ISS' || obj.name.includes('ISS'))) {
-                    // Simplified ISS approximation (moves in orbit)
-                    // Real implementation would use TLE data
                     newBodies.push({
                         name: obj.name,
-                        azimuth: 180, // Placeholder
-                        elevation: 45, // Placeholder
-                        distance: 408, // km - typical ISS altitude
+                        azimuth: 180,
+                        elevation: 45,
+                        distance: 408,
                         type: 'satellite',
                         highlighted: true,
                     });
@@ -124,7 +118,7 @@ export const useAstro = (location: Location.LocationObject | null, customObjects
         };
 
         calculatePositions();
-        const interval = setInterval(calculatePositions, 10000); // Update every 10s
+        const interval = setInterval(calculatePositions, 10000);
 
         return () => clearInterval(interval);
     }, [location, customObjects]);
